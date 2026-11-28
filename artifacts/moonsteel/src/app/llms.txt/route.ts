@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { PRODUCTION_SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 const body = `# Moon Steel Fabricators
 
 > Moon Steel Fabricators is a stainless steel manufacturing facility in Karachi, Pakistan. The plant is in Korangi Industrial Area. We build and supply commercial kitchen equipment across Pakistan. Commercial kitchens are the strongest vertical. Custom fabrication is the core capability.

@@ -34,7 +34,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
-  ],
+  // Only auth-protected routes need the Supabase session refresh. Running this on
+  // public pages invoked a function (and a Supabase auth call) for every visitor
+  // and crawler request, which drove Fluid Active CPU usage.
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/login/:path*", "/auth/:path*"],
 };
